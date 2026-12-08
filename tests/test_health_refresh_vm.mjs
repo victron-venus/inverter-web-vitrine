@@ -10,7 +10,7 @@ import vm from 'node:vm'
 const script = JSON.parse(fs.readFileSync(0, 'utf8'))
 // Drop auto-start timers/boot refresh so tests drive refresh explicitly.
 const body = script
-  .replace(/\nrefresh\(true\);[^\n]*\nsetInterval\(\(\) => refresh\(false\), 15000\);\s*\nsetInterval\(\(\) => refresh\(true\), 60000\);\s*/, '\n')
+  .replace(/\n\(function boot\(\) \{ refresh\(true\); \}\)\(\);[^\n]*\nsetInterval\(\(\) => refresh\(false\), 15000\);\s*\nsetInterval\(\(\) => refresh\(true\), 60000\);\s*/, '\n')
 
 function el(id) {
   return {
