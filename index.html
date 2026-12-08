@@ -181,7 +181,7 @@ async function refresh(includeHealth=false) {
     if (!snapshotError) showError(e);
   }
 }
-refresh(true); // NOSONAR - classic inline script, no top-level await
+(function boot() { refresh(true); })();
 setInterval(() => refresh(false), 15000);
 setInterval(() => refresh(true), 60000);
 </script>
