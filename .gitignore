@@ -13,3 +13,5 @@ __pycache__/
 node_modules/
 .compatibility/
 A*S.md
+
+AGENTS.md
