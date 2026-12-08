@@ -99,7 +99,9 @@ async function main() {
     await page.goto(origin);
     await scenario('real-page-renders-telemetry-units-and-phase-sums', async () => {
       await waitText('mqtt', 'connected');
-      for (const [id, value] of Object.entries({solar:'1,500W', batt:'-150W', grid:'150W', load:'1,600W', bv:'52.15 V', bi:'-2.5 A'})) assert.equal(await text(id), value);
+      const expected = {solar:'1,500W', batt:'-150W', grid:'150W', load:'1,600W', bv:'52.15 V', bi:'-2.5 A'};
+      const actual = await Promise.all(Object.keys(expected).map(id => text(id)));
+      assert.deepEqual(actual, Object.values(expected));
       assert.equal(await page.locator('#dot').getAttribute('class'), 'dot');
     });
     await scenario('scheduled-snapshot-refresh-retains-confirmed-health', async () => {
@@ -216,11 +218,12 @@ async function main() {
       for (let index=1;index<geometry.cards.length;index++) assert(geometry.cards[index].top >= geometry.cards[index-1].bottom, 'Cards must stack without overlap');
       // Explicit zero tab stops in the shipped page make links keyboard
       // reachable even when the WebKit port disables implicit link tabbing.
-      for (const label of ['inverter-gateway', 'inverter-dashboard-go',
-        'inverter-dashboard', 'inverter-control', 'inverter-desktop']) {
+      const labels = ['inverter-gateway', 'inverter-dashboard-go',
+        'inverter-dashboard', 'inverter-control', 'inverter-desktop'];
+      await labels.reduce((previous, label) => previous.then(async () => {
         await page.keyboard.press('Tab');
         assert.equal(await page.locator(':focus').textContent(), label);
-      }
+      }), Promise.resolve());
       await page.keyboard.press('Shift+Tab');
       assert.equal(await page.locator(':focus').textContent(), 'inverter-control');
     });
