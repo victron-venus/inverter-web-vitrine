@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   browser-compatibility:
-    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/typescript-ci.yml@955981c512347726b9bd415de65e5248ce31ccea # main
+    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/typescript-ci.yml@4ca9fd7be6ebb96a1dc3f5a26e1e6f0f325b612f # main
     with:
       node-version: '22'
       run-node-ci: false
@@ -16,7 +16,7 @@ jobs:
       browser-extended: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
   validate:
     name: Repository validation
-    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/runner-ladder.yml@955981c512347726b9bd415de65e5248ce31ccea
+    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/runner-ladder.yml@4ca9fd7be6ebb96a1dc3f5a26e1e6f0f325b612f
     permissions:
       contents: read
       actions: write
