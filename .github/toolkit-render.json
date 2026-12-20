@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "source": "venus-os-ci-toolkit/scripts/install_release.py",
-  "revision": "cb4d137be3e488c9b3d16a0cca85da506dde5833",
+  "revision": "e8b0536b182b59bd2fda23bfc835dbca098755fd",
   "channel": "stable",
   "files": {
     ".github/workflows/quality-gate.yml": "0d8d6da89c94ba96fe862baffb6e5cb53b50e14f50767691f1dc71159b9ccadb",
