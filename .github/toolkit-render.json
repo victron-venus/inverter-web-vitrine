@@ -1,14 +1,22 @@
 {
   "schema": 1,
   "source": "venus-os-ci-toolkit/scripts/install_release.py",
-  "revision": "231c9f825ac74e1969c5b651a0e6bf4cdb7fa4de",
+  "revision": "909a3f8a0d3100af95171835ea9c3a45df2c4d86",
   "channel": "stable",
   "files": {
-    ".github/workflows/quality-gate.yml": "394c2ab6d1674bcdcee5db66198e37796cfdad42e9009c190bfed21fba7b8606",
-    ".sonarcloud.properties": "56f76337ffb4d121b27f4abe572acf128443e0a0f3358f8305add2c457659c01",
-    "docs/release-workflow.md": "49f9bb23ae24f86ce6a3f1634cb21b3f4821ed14f523780d4692c5ad3f18b953",
+    ".githooks/commit-msg": "be8170622f15f3fac8f63f93bfb11ba07e69e7499dd8e55dcff05aec9c0828c7",
+    ".githooks/pre-commit": "852425b33e1a0120164090d5d7f8abd5679ed066dcd1e3ced7c0a38b7b915dac",
+    ".github/workflows/quality-gate.yml": "7c2f3e9778646c0a16fb4aaef8ecde71b85ac6a2d7a524c6396ed4d9fc667b15",
+    ".gitignore": "def88d58ee260354ff6d3b4daaaf296d851384044fc2d32a4b4ce8980cb73b39",
+    ".sonarcloud.properties": "715e2c617127692d2d24cb8ddc1bb7212414f7a9375a9aacfca3d5c357f02533",
+    "docs/release-workflow.md": "d81e04c67528304ef56d0c77980b9572efbea93cb3d18326be7e48152b4a4802",
     "scripts/actionlint_compat.py": "f6dfd402d63eaaee7c22ec2050724edab1b0705b421e7171b8678e57d7f54110",
+    "scripts/agent-config-paths.txt": "c1872a95f672f1e1313664fc74beda33e5d59cfd5682b1eb8eaabe3df31fae82",
+    "scripts/attribution-allowlist.txt": "84827f5236b352df692cc2e8793ea4625e5e5ad42cfb3b09abd03e06afa98669",
     "scripts/change_scope.py": "bbe924d8a807a0bfb0c8560b81c7664571568a6ee067fcad290821eef504ebc6",
+    "scripts/check_agent_config.py": "45b95e337496046fd64a4d7254d500a08e20e4f7731335676b9bc3a6334048ed",
+    "scripts/check_attribution.py": "842ea8b9ed80c18628094c24d36641da32546ee943ebe18922856606c4a8c25c",
+    "scripts/install-hooks.sh": "14aee0c579d813a57d6ef7f75cddf60b311274a5a905854095c37df3bc8d497f",
     "scripts/release.py": "5a91eda4071265fbb13d73e0b49a16339e3a996bf68ed07d372203b4b0eb5492"
   }
 }
